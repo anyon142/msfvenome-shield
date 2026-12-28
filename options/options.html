@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSFVenome Shield — Full Control Center</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ MSFVenome Shield — Full Control Center</h1>
+      <button id="btn-back" class="btn btn-slate">Close</button>
+    </header>
+
+    <div class="tab-list">
+      <button class="tab-btn active" data-tab="profiles">Identity &amp; Headers</button>
+      <button class="tab-btn" data-tab="fingerprint">Fingerprint Vectors</button>
+      <button class="tab-btn" data-tab="privacy">WebRTC, Geo &amp; Timezone</button>
+      <button class="tab-btn" data-tab="hardware">WebGL, Screen &amp; Hardware</button>
+      <button class="tab-btn" data-tab="firewall">AdBlock &amp; Filter Lists</button>
+      <button class="tab-btn" data-tab="dns">Continuous DoH / DNS</button>
+    </div>
+
+    <!-- 1. Identity, User-Agent & HTTP Headers -->
+    <div class="tab-content active" id="tab-profiles">
+      <h3>Coherent Identity Profiles, User-Agent &amp; HTTP Headers</h3>
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-enabled">
+            <span class="slider"></span>
+            <span>Enable Master Protection</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Coherent Profile (Auto-aligns UA, Platform, Sec-CH-UA, WebGL, Screen &amp; Hardware):</label>
+          <div style="display:flex; gap:10px;">
+            <select id="opt-profile-select"></select>
+            <button type="button" id="btn-apply-profile" class="btn btn-emerald" style="white-space:nowrap;">Apply + Rotate Version</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="color:#38bdf8; margin-bottom:10px; font-size:0.9rem;">Automatic Full-Identity Rotation (Auto-Change Everything)</h4>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-ar-enabled">
+            <span class="slider"></span>
+            <span>Auto-Rotate Everything Periodically</span>
+          </label>
+          <div class="setting-group" style="margin:0;">
+            <label class="field-label">Rotation Interval (Minutes):</label>
+            <input type="number" id="opt-ar-interval" min="1" placeholder="10">
+          </div>
+        </div>
+        <div class="grid-4">
+          <label class="switch-setting"><input type="checkbox" id="opt-ar-startup"><span class="slider"></span><span>On Startup</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-ar-profile"><span class="slider"></span><span>Rotate Profile &amp; UA</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-ar-seed"><span class="slider"></span><span>Rotate Canvas/Audio Seed</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-ar-geo"><span class="slider"></span><span>Rotate Geo &amp; TZ</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-ar-dns"><span class="slider"></span><span>Rotate DoH</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-ua-enabled">
+            <span class="slider"></span>
+            <span>Enable User-Agent &amp; Client Hints Spoofing (HTTP + JS)</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">User-Agent String:</label>
+          <textarea id="opt-custom-ua" rows="2"></textarea>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Sec-CH-UA Header:</label>
+          <input type="text" id="opt-sec-ch-ua" placeholder='"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"'>
+        </div>
+        <div class="grid-3">
+          <div class="setting-group">
+            <label class="field-label">navigator.platform</label>
+            <input type="text" id="opt-platform" placeholder="Win32">
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Sec-CH-UA-Platform</label>
+            <input type="text" id="opt-sec-platform" placeholder='"Windows"'>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Languages (comma-separated)</label>
+            <input type="text" id="opt-languages" placeholder="en-US, en">
+          </div>
+        </div>
+        <div class="grid-4" style="margin-top:8px;">
+          <label class="switch-setting"><input type="checkbox" id="opt-hdr-dnt"><span class="slider"></span><span>Send DNT: 1</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-hdr-gpc"><span class="slider"></span><span>Send Sec-GPC: 1</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-hdr-referer"><span class="slider"></span><span>Strip Referer Header</span></label>
+          <label class="switch-setting"><input type="checkbox" id="opt-hdr-etag"><span class="slider"></span><span>Strip ETag (If-None-Match)</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Fingerprint Vectors -->
+    <div class="tab-content" id="tab-fingerprint">
+      <h3>Granular Fingerprint &amp; Navigator Controls</h3>
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-fp-enabled">
+            <span class="slider"></span>
+            <span>Enable JavaScript Fingerprint Protections</span>
+          </label>
+        </div>
+        <div class="grid-4">
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="canvas"><span class="slider"></span><span>Canvas</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="webgl"><span class="slider"></span><span>WebGL</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="audio"><span class="slider"></span><span>AudioContext</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="font"><span class="slider"></span><span>Fonts</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="rects"><span class="slider"></span><span>ClientRects</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="hardware"><span class="slider"></span><span>Hardware</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="battery"><span class="slider"></span><span>Battery</span></label>
+          <label class="switch-setting"><input type="checkbox" class="fp-opt" data-type="navigator"><span class="slider"></span><span>Navigator</span></label>
+        </div>
+      </div>
+
+      <div class="card grid-3">
+        <div class="setting-group">
+          <label class="field-label">Canvas Mode:</label>
+          <select id="opt-canvas-mode">
+            <option value="noise">Deterministic Noise (Session Seed)</option>
+            <option value="random">Random Per-Call</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Canvas Noise Intensity (1 - 5):</label>
+          <input type="number" id="opt-canvas-intensity" min="1" max="5">
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Session Seed:</label>
+          <input type="number" id="opt-seed">
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Font Mode:</label>
+          <select id="opt-font-mode">
+            <option value="noise">Measurement Noise (Safe for Challenges)</option>
+            <option value="whitelist">Whitelist Only (FontFaceSet)</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">AudioContext Noise Amplitude:</label>
+          <input type="number" id="opt-audio-noise" step="0.0001" min="0" max="0.05">
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Max Touch Points:</label>
+          <input type="number" id="opt-nav-touch" min="0" max="10">
+        </div>
+        <div class="setting-group" style="grid-column: 1 / -1;">
+          <label class="field-label">Allowed Fonts (comma-separated):</label>
+          <input type="text" id="opt-allowed-fonts">
+        </div>
+      </div>
+
+      <div class="card grid-3">
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-plugins"><span class="slider"></span><span>Normalize Plugins</span></label>
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-voices"><span class="slider"></span><span>Hide Speech Voices</span></label>
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-pdf"><span class="slider"></span><span>pdfViewerEnabled</span></label>
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-webdriver"><span class="slider"></span><span>Force webdriver=true</span></label>
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-conn"><span class="slider"></span><span>Spoof Network Connection</span></label>
+        <label class="switch-setting"><input type="checkbox" id="opt-nav-hwapis"><span class="slider"></span><span>Block Bluetooth/USB/HID</span></label>
+      </div>
+    </div>
+
+    <!-- 3. WebRTC, Geo & Timezone -->
+    <div class="tab-content" id="tab-privacy">
+      <h3>WebRTC Leak Protection, Geolocation &amp; Timezone</h3>
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-webrtc-enabled">
+            <span class="slider"></span>
+            <span>Enable WebRTC IP Leak Protection</span>
+          </label>
+        </div>
+        <div class="grid-2">
+          <div class="setting-group">
+            <label class="field-label">Browser WebRTC Policy:</label>
+            <select id="opt-webrtc-policy">
+              <option value="default_public_interface_only">Default Public Interface Only (Recommended)</option>
+              <option value="disable_non_proxied_udp">Disable Non-Proxied UDP (Strict / VPN)</option>
+              <option value="default_public_and_private_interfaces">Default Public &amp; Private Interfaces</option>
+            </select>
+          </div>
+          <div class="setting-group" style="display:flex; align-items:flex-end;">
+            <label class="switch-setting">
+              <input type="checkbox" id="opt-webrtc-blockjs">
+              <span class="slider"></span>
+              <span>Strip ICE Candidates in JS</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-geo-enabled">
+            <span class="slider"></span>
+            <span>Spoof Geolocation Coordinates</span>
+          </label>
+        </div>
+        <div class="grid-3">
+          <div class="setting-group"><label class="field-label">Latitude</label><input type="number" id="opt-geo-lat" step="any"></div>
+          <div class="setting-group"><label class="field-label">Longitude</label><input type="number" id="opt-geo-lon" step="any"></div>
+          <div class="setting-group"><label class="field-label">Accuracy (m)</label><input type="number" id="opt-geo-acc"></div>
+        </div>
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-tz-enabled">
+            <span class="slider"></span>
+            <span>Spoof Timezone (Intl + Date.getTimezoneOffset + Date.toString)</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <select id="opt-tz-select">
+            <option value="UTC">UTC</option>
+            <option value="America/New_York">America/New_York</option>
+            <option value="America/Los_Angeles">America/Los_Angeles</option>
+            <option value="Europe/London">Europe/London</option>
+            <option value="Europe/Berlin">Europe/Berlin</option>
+            <option value="Europe/Paris">Europe/Paris</option>
+            <option value="Asia/Dubai">Asia/Dubai</option>
+            <option value="Asia/Riyadh">Asia/Riyadh</option>
+            <option value="Asia/Singapore">Asia/Singapore</option>
+            <option value="Asia/Tokyo">Asia/Tokyo</option>
+            <option value="Australia/Sydney">Australia/Sydney</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. WebGL, Screen & Hardware -->
+    <div class="tab-content" id="tab-hardware">
+      <h3>WebGL, Screen &amp; Hardware Spoofing</h3>
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-webgl-spoof">
+            <span class="slider"></span>
+            <span>Spoof WebGL Parameters</span>
+          </label>
+        </div>
+        <div class="grid-2">
+          <div class="setting-group"><label class="field-label">WebGL Vendor</label><input type="text" id="opt-webgl-vendor"></div>
+          <div class="setting-group"><label class="field-label">WebGL Renderer</label><input type="text" id="opt-webgl-renderer"></div>
+          <div class="setting-group"><label class="field-label">WebGL Version</label><input type="text" id="opt-webgl-version"></div>
+          <div class="setting-group"><label class="field-label">Shading Language Version</label><input type="text" id="opt-webgl-glsl"></div>
+        </div>
+        <label class="switch-setting" style="margin-top:8px;">
+          <input type="checkbox" id="opt-webgl-readpixels">
+          <span class="slider"></span>
+          <span>Enable WebGL readPixels Noise</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-screen-enabled">
+            <span class="slider"></span>
+            <span>Spoof Screen &amp; Window Metrics</span>
+          </label>
+        </div>
+        <div class="grid-4">
+          <div class="setting-group"><label class="field-label">Width</label><input type="number" id="opt-screen-w"></div>
+          <div class="setting-group"><label class="field-label">Height</label><input type="number" id="opt-screen-h"></div>
+          <div class="setting-group"><label class="field-label">Avail Width</label><input type="number" id="opt-screen-aw"></div>
+          <div class="setting-group"><label class="field-label">Avail Height</label><input type="number" id="opt-screen-ah"></div>
+          <div class="setting-group"><label class="field-label">Color Depth</label><input type="number" id="opt-screen-depth"></div>
+          <div class="setting-group"><label class="field-label">Pixel Ratio (DPR)</label><input type="number" id="opt-screen-dpr" step="0.25"></div>
+          <div class="setting-group"><label class="field-label">CPU Cores</label><input type="number" id="opt-hw-cores"></div>
+          <div class="setting-group"><label class="field-label">Memory (GB)</label><input type="number" id="opt-hw-mem"></div>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Battery Level (0.1 - 1.0):</label>
+          <input type="number" id="opt-battery-level" min="0.1" max="1" step="0.05">
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. AdBlock & Filter Lists -->
+    <div class="tab-content" id="tab-firewall">
+      <h3>AdBlock, Trackers &amp; Network Firewall (Up to 25,000+ Rules)</h3>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+            <div>
+              <label class="field-label" style="margin-bottom:4px;">Filter Protection Mode:</label>
+              <select id="opt-fw-mode" style="width:auto; min-width:190px;">
+                <option value="standard">Standard (Balanced)</option>
+                <option value="strict">Strict (Aggressive)</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+            <label class="switch-setting">
+              <input type="checkbox" id="opt-fw-cosmetic">
+              <span class="slider"></span>
+              <span>Hide Ad Elements (Cosmetic CSS)</span>
+            </label>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="font-size:0.85rem; color:#94a3b8;">Active Rules: <strong id="fw-rule-count" style="color:#10b981;">0</strong></span>
+            <button type="button" id="btn-refresh-firewall" class="btn btn-emerald">⬇️ Fetch &amp; Apply Selected Lists</button>
+          </div>
+        </div>
+        <p id="fw-status-msg" style="font-size:0.8rem; color:#94a3b8; margin-top:8px;"></p>
+      </div>
+
+      <div class="card">
+        <h4 style="color:#38bdf8; margin-bottom:10px; font-size:0.9rem;">Custom Filter List URLs</h4>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="custom-url-name" placeholder="List Name (e.g. My Custom Hosts)" style="max-width:220px;">
+          <input type="text" id="custom-url-input" placeholder="https://example.com/hosts.txt">
+          <button type="button" id="btn-add-custom-url" class="btn btn-emerald" style="white-space:nowrap;">+ Add URL</button>
+        </div>
+        <div id="custom-urls-list" class="filter-list-grid"></div>
+      </div>
+
+      <div class="card grid-3">
+        <div class="setting-group">
+          <label class="field-label">Custom Blocked Domains (1/line):</label>
+          <textarea id="opt-fw-custom-block" rows="4" placeholder="doubleclick.net"></textarea>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Custom Allowed Domains (1/line):</label>
+          <textarea id="opt-fw-custom-allow" rows="4" placeholder="trusted.example.com"></textarea>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Whitelisted Sites (1/line):</label>
+          <textarea id="opt-fw-whitelisted" rows="4" placeholder="example.com"></textarea>
+        </div>
+      </div>
+
+      <div id="filter-categories-container"></div>
+    </div>
+
+    <!-- 6. Continuous DoH / DNS -->
+    <div class="tab-content" id="tab-dns">
+      <h3>Continuous DNS-over-HTTPS (DoH) Rotation</h3>
+      <p class="setting-note">
+        Note: MV3 extensions cannot directly alter the OS UDP/TCP DNS resolver. ShieldFP continuously rotates &amp; verifies DoH providers and enforces WebRTC leak protection. To enforce DoH at the browser level, configure <strong>Use secure DNS</strong> in <code>brave://settings/security</code>.
+      </p>
+      <div class="card">
+        <div class="setting-group">
+          <label class="switch-setting">
+            <input type="checkbox" id="opt-dns-enabled">
+            <span class="slider"></span>
+            <span>Enable Automatic DoH Provider Rotation</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <label class="field-label">Rotation Interval (minutes):</label>
+          <input type="number" id="opt-dns-interval" min="1">
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+          <button type="button" id="btn-test-doh" class="btn">🔍 Test Active DoH</button>
+          <button type="button" id="btn-rotate-doh" class="btn btn-emerald">🔄 Rotate DoH Now</button>
+        </div>
+        <pre id="doh-test-output">Click "Test Active DoH" to verify live resolution.</pre>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button id="btn-reset" class="btn btn-rose">Reset to Defaults</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
