@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSFVenome Shield — Privacy &amp; Fingerprint Control</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ MSFVenome Shield</h1>
+      <div class="status-toggle">
+        <span id="master-status-text" style="font-weight:700;">ON</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-enabled">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="btn-row">
+      <button id="btn-randomize" class="btn-emerald">🎲 Randomize Identity</button>
+      <button id="btn-rotate-dns" class="btn-cyan">🔄 Rotate DoH</button>
+    </div>
+
+    <div class="status-bar">
+      <span>DoH: <strong id="active-doh-label">Cloudflare</strong></span>
+      <span>Firewall: <strong id="firewall-count-label">0</strong> rules</span>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-whitelist-site" class="btn-slate">🛡️ Whitelist Current Site</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Filter Protection Mode &amp; Auto-Rotate</div>
+      <div class="row-2">
+        <div class="field">
+          <label>AdBlock / Tracker Mode</label>
+          <select id="select-fw-mode">
+            <option value="standard">Standard (Balanced)</option>
+            <option value="strict">Strict (Aggressive)</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex; flex-direction:column; justify-content:flex-end;">
+          <div class="status-item" style="height:33px;">
+            <span>Auto-Rotate All</span>
+            <label class="switch"><input type="checkbox" id="toggle-autorotate"><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Coherent Identity Profile (Auto-Saved)</div>
+      <div class="field">
+        <select id="select-profile"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Fingerprint &amp; Leak Shields (Instant ON/OFF)</div>
+      <div class="status-grid">
+        <div class="status-item"><span>Canvas</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="canvas"><span class="slider"></span></label></div>
+        <div class="status-item"><span>WebGL</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="webgl"><span class="slider"></span></label></div>
+        <div class="status-item"><span>AudioContext</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="audio"><span class="slider"></span></label></div>
+        <div class="status-item"><span>Fonts</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="font"><span class="slider"></span></label></div>
+        <div class="status-item"><span>ClientRects</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="rects"><span class="slider"></span></label></div>
+        <div class="status-item"><span>WebRTC Leak</span><label class="switch"><input type="checkbox" id="toggle-webrtc"><span class="slider"></span></label></div>
+        <div class="status-item"><span>Hardware</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="hardware"><span class="slider"></span></label></div>
+        <div class="status-item"><span>Battery</span><label class="switch"><input type="checkbox" class="fp-toggle" data-type="battery"><span class="slider"></span></label></div>
+        <div class="status-item"><span>Screen</span><label class="switch"><input type="checkbox" id="toggle-screen"><span class="slider"></span></label></div>
+        <div class="status-item"><span>Tracker Firewall</span><label class="switch"><input type="checkbox" id="toggle-firewall"><span class="slider"></span></label></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Quick Spoof Overrides (Auto-Saved)</div>
+      <div class="field">
+        <label>User-Agent</label>
+        <input type="text" id="input-ua" placeholder="Leave empty for real UA or pick a profile">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Geo + Timezone Preset</label>
+          <select id="select-geo-preset">
+            <option value="">Custom / Off</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Timezone</label>
+          <select id="select-timezone">
+            <option value="">Default (Real)</option>
+            <option value="UTC">UTC</option>
+            <option value="America/New_York">America/New_York</option>
+            <option value="America/Los_Angeles">America/Los_Angeles</option>
+            <option value="Europe/London">Europe/London</option>
+            <option value="Europe/Berlin">Europe/Berlin</option>
+            <option value="Europe/Paris">Europe/Paris</option>
+            <option value="Asia/Dubai">Asia/Dubai</option>
+            <option value="Asia/Singapore">Asia/Singapore</option>
+            <option value="Asia/Tokyo">Asia/Tokyo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-options" class="btn-slate">⚙️ Advanced &amp; Filter Lists</button>
+    </div>
+
+    <div class="footer" id="save-status">Auto-save enabled • MSFVenome Shield v2.0</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
