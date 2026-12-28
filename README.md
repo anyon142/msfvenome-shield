@@ -4,6 +4,11 @@
 
 > ⚠️ **Compatibility:** This extension is designed for Chromium browsers that support `declarativeNetRequest` dynamic rules. It is **not** a Firefox extension (Firefox uses a different extension API and permission model).
 
+## ⬇️ Download
+
+- **Latest release with a ready-to-extract ZIP:** [MSFVenome Shield v2.0.0](https://github.com/anyon142/msfvenome-shield/releases/tag/v2.0.0) — download `MSFVenome-Shield_v2.0.0.zip`, extract it, then follow the steps below.
+- **Source code:** [github.com/anyon142/msfvenome-shield](https://github.com/anyon142/msfvenome-shield) (clone or fork it).
+
 ---
 
 ## 🚀 Installation (Developer Mode)
@@ -51,6 +56,11 @@
 ### 5. Continuous DoH Rotation
 - Rotates and tests **Cloudflare, Google, Quad9, AdGuard, Mullvad, and NextDNS** DoH providers.
 - Useful for changing your resolver fingerprint without leaving the extension.
+
+### 6. Extras
+- **No Save button anywhere:** settings persist immediately (instant in the popup, debounced in Options).
+- **Whitelist per site:** disable blocking/fingerprinting on a single site without turning the extension off.
+- **Filter modes:** `Standard` (balanced), `Strict` (aggressive, adds ping/csp-report + third-party rules) or `Off` (tracking scripts still allowed but fingerprinting stays active).
 
 ---
 
@@ -122,6 +132,7 @@ Everything saves **automatically** (instant in the popup, debounced in Options).
 browser-fingerprint-extension/
 ├── manifest.json          # MV3 manifest (name: MSFVenome Shield, v2.0.0)
 ├── README.md              # this file
+├── .gitignore             # excludes build output, secrets (*.pem/*.key), logs and local state
 ├── icons/                 # 16/48/128 PNG icons
 ├── popup/                 # popup.html / popup.css / popup.js (quick controls + auto-save)
 ├── options/               # options.html / options.css / options.js (6 tabs + auto-save)
